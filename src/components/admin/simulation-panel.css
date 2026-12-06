@@ -1,0 +1,49 @@
+.simulation-panel summary {
+  cursor: pointer;
+}
+
+.simulation-panel summary h2 {
+  display: inline;
+}
+
+.simulation-panel__body {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.simulation-panel__controls,
+.simulation-panel__control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.simulation-panel__controls button {
+  min-height: 2.5rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--sr-border);
+  border-radius: 0.375rem;
+  color: var(--sr-ink);
+  background: var(--sr-white);
+}
+
+.simulation-panel__controls button:enabled:hover {
+  background: var(--sr-low);
+}
+
+.simulation-panel__controls button:disabled {
+  color: var(--sr-text-muted);
+  background: var(--sr-muted);
+}
+
+.simulation-panel__controls .simulation-panel__reset {
+  border-color: #b91c1c;
+  color: #991b1b;
+}
+
+.simulation-panel__completed {
+  color: #166534;
+  font-size: 0.75rem;
+}

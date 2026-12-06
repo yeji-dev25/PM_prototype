@@ -1,0 +1,9 @@
+.discount-policy { display: grid; gap: 10px; padding-top: 16px; border-top: 1px solid var(--sr-border); }
+.discount-policy__fields { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+.discount-policy__fields label { display: grid; gap: 4px; font-size: 12px; }
+.discount-policy__fields :is(input, select) { width: 100%; border: 1px solid var(--sr-border); border-radius: 8px; padding: 6px; }
+.discount-policy__checks, .discount-policy__status { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; font-size: 12px; }
+.discount-policy details summary { cursor: pointer; font-size: 13px; }
+.discount-policy details .discount-policy__fields { margin-top: 8px; }
+.discount-policy [data-recommended="true"] { background: var(--sr-safe-bg); }
+.discount-policy [aria-pressed="true"] { border-color: var(--sr-primary); color: var(--sr-primary); font-weight: 700; }
