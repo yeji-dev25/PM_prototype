@@ -46,11 +46,19 @@ function classifyPoint(position: Coordinates, polygon: Polygon) {
   return inside ? 'inside' : 'outside'
 }
 
-export function findActiveFloodZone(position: Coordinates, floodZones: FloodRiskZone[]) {
+function findFloodZone(position: Coordinates, floodZones: FloodRiskZone[], isActive: boolean) {
   return floodZones.reduce<FloodRiskZone | undefined>((highest, zone) => {
-    if (!zone.isActive || classifyPoint(position, zone.polygon) === 'outside') return highest
+    if (zone.isActive !== isActive || classifyPoint(position, zone.polygon) === 'outside') return highest
     return !highest || riskRank[zone.riskLevel] > riskRank[highest.riskLevel] ? zone : highest
   }, undefined)
+}
+
+export function findActiveFloodZone(position: Coordinates, floodZones: FloodRiskZone[]) {
+  return findFloodZone(position, floodZones, true)
+}
+
+export function findForecastFloodZone(position: Coordinates, floodZones: FloodRiskZone[]) {
+  return findFloodZone(position, floodZones, false)
 }
 
 export function overlapsActiveFloodZone(polygon: Polygon, floodZones: FloodRiskZone[]) {

@@ -1,7 +1,7 @@
 import { deviceIcons, deviceTypeLabels, floodRiskLabels, operationalStatusLabels } from '../../constants/device'
 import type { Device, DeviceStatus, FloodRiskLevel, FloodRiskZone } from '../../types/domain'
 import { formatWon } from '../../utils/fare'
-import { findActiveFloodZone } from '../../utils/geo'
+import { findActiveFloodZone, findForecastFloodZone } from '../../utils/geo'
 import { Badge, Glyph } from '../common/SafeRide'
 
 const riskTone: Record<FloodRiskLevel, 'neutral' | 'warning' | 'danger'> = {
@@ -32,7 +32,9 @@ export function DeviceTable({ devices, floodZones }: { devices: Device[]; floodZ
         </thead>
         <tbody>
           {devices.map((device) => {
-            const risk = findActiveFloodZone(device.position, floodZones)?.riskLevel ?? 'NONE'
+            const activeZone = findActiveFloodZone(device.position, floodZones)
+            const forecastZone = activeZone ? undefined : findForecastFloodZone(device.position, floodZones)
+            const risk = activeZone?.riskLevel ?? forecastZone?.riskLevel ?? 'NONE'
             return (
               <tr key={device.id}>
                 <th scope="row">
@@ -44,7 +46,7 @@ export function DeviceTable({ devices, floodZones }: { devices: Device[]; floodZ
                     </div>
                   </div>
                 </th>
-                <td><Badge tone={riskTone[risk]}>{floodRiskLabels[risk]}</Badge></td>
+                <td><Badge tone={riskTone[risk]}>{floodRiskLabels[risk]}{forecastZone && ' · 예상'}</Badge></td>
                 <td>{device.currentDiscountRate > 0
                   ? <Badge tone="danger">{device.currentDiscountRate}% 할인</Badge>
                   : <span className="sr-muted-text">없음</span>}
