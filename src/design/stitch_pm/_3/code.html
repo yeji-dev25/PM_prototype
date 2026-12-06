@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeRide Admin — ① 메인 대시보드</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#991B1B',
+        'safe': '#15803D',
+        'on-safe': '#FFFFFF',
+        'safe-container': '#DCFCE7',
+        'on-safe-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005C55',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F766E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#00476E',
+        'light-tertiary': '#7F4025',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFE5DB',
+        'light-on-tertiary-container': '#552007',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E5E9E7',
+        'light-surface-container-highest': '#E0E3E1',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#D9E5E2',
+        'light-on-surface-variant': '#3E4947',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#BDC9C6',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#80D5CB',
+        'dark-primary': '#80D5CB',
+        'dark-on-primary': '#003733',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#A3FAEF',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#004B73',
+        'dark-on-secondary-container': '#CCE5FF',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#552007',
+        'dark-tertiary-container': '#72361B',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101414',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101414',
+        'dark-surface-dim': '#101414',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1C',
+        'dark-surface-container': '#1C2020',
+        'dark-surface-container-high': '#262B2A',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-variant': '#3E4947',
+        'dark-on-surface-variant': '#BDC9C6',
+        'dark-outline': '#889391',
+        'dark-outline-variant': '#3E4947',
+        'dark-inverse-surface': '#E0E3E1',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#006A63',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">electric_scooter</span>
+          </div>
+          <div>
+            <span data-design-text-token="title-md" class="font-display text-title-md text-light-on-surface block">SafeRide</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">침수 예방 관제</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="flex flex-col gap-gutter-xs" aria-label="관리자 메뉴">
+          <a href="../admin-dashboard/AdminDashboard.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">메인 대시보드</span>
+          </a>
+          <a href="../admin-pm-management/AdminPmManagement.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_rows</span>
+            <span data-design-text-token="label-lg">PM 관리</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Active Alert Summary Box -->
+      <div class="bg-danger-container border border-danger rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-xs text-on-danger-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">flood</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">침수 주의보 발령</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-danger-container">
+          여의도 한강변 · 할인 인센티브 자동 가동 중
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Shell Header -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">침수 예방 관제 대시보드</h1>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-safe-container text-on-safe-container font-label text-label-sm">
+            SR-K204 안전 반납 반영됨
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <!-- Common: Presentation Simulation Control Panel -->
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-inverse-surface text-light-inverse-on-surface" role="region" aria-label="발표용 시뮬레이션 제어 패널">
+            <span class="material-symbols-outlined text-light-inverse-primary text-title-md" aria-hidden="true">play_circle</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">시연 5/5 · 성과 반영</span>
+            <a href="../user-main-map/UserMainMap.html" class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">처음으로</span>
+            </a>
+          </div>
+
+          <!-- Common: User / Admin Switcher -->
+          <div class="inline-flex items-center p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant" role="group" aria-label="화면 모드 전환">
+            <a href="../user-main-map/UserMainMap.html" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">
+              <span data-design-text-token="label-sm">사용자</span>
+            </a>
+            <a href="#" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+              <span data-design-text-token="label-sm">관리자</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Content -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Top KPI Row (4 Cards) -->
+        <section class="grid grid-cols-4 gap-gutter-lg items-stretch" aria-label="핵심 운영 지표">
+          <!-- KPI 1: Total Fleet -->
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">전체 운영 PM</span>
+              <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">electric_scooter</span>
+            </div>
+            <div class="flex items-baseline gap-gutter-sm">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface tabular-nums">320대</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">여의도 권역</span>
+            </div>
+          </article>
+
+          <!-- KPI 2: Flood-Risk PMs -->
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">침수 위험 PM</span>
+              <span class="material-symbols-outlined text-danger text-title-lg" aria-hidden="true">flood</span>
+            </div>
+            <div class="flex items-baseline gap-gutter-sm">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-danger tabular-nums">48대</p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-danger-container bg-danger-container px-gutter-sm py-0.5 rounded-full">15.0%</span>
+            </div>
+          </article>
+
+          <!-- KPI 3: Relocated / Pending -->
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">재배치 완료 / 미완료</span>
+              <span class="material-symbols-outlined text-safe text-title-lg" aria-hidden="true">shield</span>
+            </div>
+            <div class="flex items-baseline gap-gutter-sm">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-safe tabular-nums">34대</p>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-warning tabular-nums">/ 미완료 14대</span>
+            </div>
+          </article>
+
+          <!-- KPI 4: Relocation Progress -->
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">재배치 진행률</span>
+              <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">trending_up</span>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between">
+                <p data-design-text-token="display-lg" class="font-display text-display-lg text-light-primary tabular-nums">70.8%</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-safe">+1대 방금 완료</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full rounded-full bg-safe w-[71%]"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Main Split: Map Control (7 cols) + Cost & ROI Analytics (5 cols) -->
+        <section class="grid grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Left: Map-based PM Control View -->
+          <article class="col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">지도 기반 PM 관제 현황</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">여의도 한강변 침수 위험 구역 및 안전 반납 구역 실시간 상태</p>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">
+                  <span class="w-2.5 h-2.5 rounded-full bg-warning" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">대기</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-secondary" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">이용 중</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">
+                  <span class="w-2.5 h-2.5 rounded-full bg-safe" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">완료</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">
+                  <span class="w-2.5 h-2.5 rounded-full bg-danger" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm">제한</span>
+                </span>
+              </div>
+            </header>
+
+            <!-- Control Map Canvas -->
+            <div class="relative w-full h-[380px] rounded-lg border border-light-outline-variant overflow-hidden bg-light-surface-container-low">
+              <svg class="w-full h-full" viewBox="0 0 640 380" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                <rect width="640" height="380" class="fill-light-surface-container-low"></rect>
+                <!-- River -->
+                <path d="M0 0 L330 0 C280 95 160 120 0 140 Z" class="fill-light-secondary-container" opacity="0.65"></path>
+                <!-- Roads -->
+                <path d="M0 180 L640 140 M0 290 L640 260 M180 0 L155 380 M420 0 L395 380" class="stroke-light-surface-container-lowest" stroke-width="12"></path>
+                <!-- Flood Risk Zone (Red) -->
+                <path d="M40 130 C135 95 290 115 310 195 C325 255 265 335 160 340 C75 345 20 280 22 205 Z" class="fill-danger-container stroke-danger" stroke-width="2" stroke-dasharray="6 4" opacity="0.8"></path>
+                <!-- Safe Return Zone (Green) -->
+                <path d="M390 165 C460 145 585 170 605 240 C620 300 560 355 475 350 C405 345 365 280 375 215 Z" class="fill-safe-container stroke-safe" stroke-width="2" opacity="0.85"></path>
+                <!-- Completed Relocation Vector -->
+                <path d="M165 225 Q 300 205 460 250" class="stroke-safe" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"></path>
+              </svg>
+
+              <!-- Zone Badges -->
+              <div class="absolute left-4 top-4 px-gutter-sm py-gutter-xs rounded-full bg-danger text-on-danger font-label text-label-sm shadow-sm">
+                <span data-design-text-token="label-sm">침수 위험 구역 (미완료 14대)</span>
+              </div>
+              <div class="absolute right-4 top-4 px-gutter-sm py-gutter-xs rounded-full bg-safe text-on-safe font-label text-label-sm shadow-sm">
+                <span data-design-text-token="label-sm">안전 반납 구역 (완료 34대)</span>
+              </div>
+
+              <!-- Map Markers -->
+              <div class="absolute left-28 top-[196px] px-gutter-sm py-0.5 rounded-full bg-warning text-on-warning font-mono text-mono-sm shadow-sm">
+                <span data-design-text-token="mono-sm">SR-K109 · 대기</span>
+              </div>
+              <div class="absolute left-[220px] top-[148px] px-gutter-sm py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-mono text-mono-sm shadow-sm">
+                <span data-design-text-token="mono-sm">SR-B118 · 이동 중</span>
+              </div>
+              <div class="absolute left-[76px] top-[276px] px-gutter-sm py-0.5 rounded-full bg-danger text-on-danger font-mono text-mono-sm shadow-sm">
+                <span data-design-text-token="mono-sm">SR-B042 · 제한</span>
+              </div>
+              <div class="absolute right-[92px] top-56 px-gutter-md py-gutter-xs rounded-full bg-safe text-on-safe font-mono text-mono-sm shadow-md border-2 border-light-surface-container-lowest">
+                <span data-design-text-token="mono-sm">SR-K204 · 방금 완료</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right: Financial Savings & Cost Comparison Chart -->
+          <article class="col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">재배치 비용 절감 성과</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">기존 트럭 직접 수거 대비 사용자 할인 유도 비용 비교</p>
+            </div>
+
+            <!-- Financial Summary Pair -->
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">누적 할인 지급 비용</span>
+                <p data-design-text-token="headline-md" class="font-display text-headline-md text-light-on-surface tabular-nums">32,640원</p>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">완료 34건 평균 960원</span>
+              </div>
+
+              <div class="bg-safe-container border border-safe rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-safe-container">예상 재배치 비용 절감액</span>
+                <p data-design-text-token="headline-md" class="font-display text-headline-md text-safe tabular-nums">375,360원</p>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-safe-container">92.0% 비용 절감</span>
+              </div>
+            </div>
+
+            <!-- Comparison Bar Chart -->
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">기존 재배치 비용 vs 할인 비용</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-safe">34대 기준</span>
+              </div>
+
+              <!-- Bar 1: Traditional Relocation -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">기존 직접 재배치 비용 (대당 12,000원)</span>
+                  <span data-design-text-token="label-md" class="font-mono text-label-md text-light-on-surface tabular-nums">408,000원</span>
+                </div>
+                <div class="w-full h-7 rounded-md bg-light-surface-container overflow-hidden">
+                  <div class="h-full w-full bg-danger rounded-md"></div>
+                </div>
+              </div>
+
+              <!-- Bar 2: Discount Incentive Cost -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">할인 유도 지급 비용 (대당 960원)</span>
+                  <span data-design-text-token="label-md" class="font-mono text-label-md text-safe tabular-nums">32,640원</span>
+                </div>
+                <div class="w-full h-7 rounded-md bg-light-surface-container overflow-hidden">
+                  <div class="h-full w-[8%] bg-safe rounded-md"></div>
+                </div>
+              </div>
+            </div>
+
+            <a href="../admin-pm-management/AdminPmManagement.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_rows</span>
+              <span data-design-text-token="label-lg">PM 상세 관리 테이블 보기</span>
+            </a>
+          </article>
+        </section>
+      </main>
+    </div>
+
+  </div>
+
+
+</body></html>
