@@ -1,0 +1,8 @@
+.sr-user-map .pm-recenter {
+  position: absolute;
+  right: 12px;
+  bottom: calc(var(--sr-map-bottom, 176px) + 36px);
+  z-index: 750;
+}
+.sr-user-map:has(.sr-alert) { --sr-map-top: 116px; }
+.sr-user-map:has(.sr-map-links a:nth-child(3)) { --sr-map-bottom: 192px; }
